@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Compose FE/BE with Volume</title>
+</head>
+
+<body>
+    <h1>Messages</h1>
+    <input id="msg" placeholder="Type message">
+    <button onclick="send()">Send</button>
+    <ul id="list"></ul>
+
+    <script>
+        async function load() {
+            const res = await fetch("http://localhost:4000/api/messages");
+            const data = await res.json();
+            const list = document.getElementById("list");
+            list.innerHTML = "";
+            data.forEach(m => {
+                const li = document.createElement("li");
+                li.textContent = m.text;
+                list.appendChild(li);
+            });
+        }
+
+        async function send() {
+            const text = document.getElementById("msg").value;
+            await fetch("http://localhost:4000/api/messages", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ text })
+            });
+            load();
+        }
+
+        load();
+    </script>
+</body>
+
+</html>
